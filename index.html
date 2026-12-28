@@ -478,25 +478,36 @@ function hojaVarios(r){
 
 function hojaIngreso(r){
   let guardarSueldo = r.fuente === 'Sueldo' && !!r.guardarSueldo;
-  const pinta = () => {
-    const b = num($('e-bruto').value), d = num($('e-desc').value);
-    $('v-neto').textContent = pesos(b - d); $('v-diezmo').textContent = pesos(b * 0.1);
+  const pend = r.estado === 'Pendiente';
+  const fmt = n => n ? n.toLocaleString('es-CO') : '0';
+  // Si ya llegó, lo que llegó (neto) manda: cambiar el descuento recalcula el bruto. Si está pendiente, manda el bruto.
+  const cambio = id => {
+    const b = num($('e-bruto').value), d = num($('e-desc').value), n = num($('e-neto').value);
+    if (id === 'e-bruto') $('e-neto').value = fmt(Math.max(b - d, 0));
+    else if (id === 'e-neto') $('e-bruto').value = fmt(n + d);
+    else if (pend) $('e-neto').value = fmt(Math.max(b - d, 0));
+    else $('e-bruto').value = fmt(n + d);
+    $('v-diezmo').textContent = pesos(num($('e-bruto').value) * 0.1);
   };
+  const campo = (id, txt, v, fuerte) => `<div class="fl${fuerte ? ' tot' : ''}"><span>${txt}</span><input id="${id}" inputmode="numeric" style="width:140px;text-align:right${fuerte ? ';font-weight:700;color:var(--ok)' : ''}" value="${fmt(v)}"></div>`;
   abrirHoja(`<div class="said">"${esc(r.texto)}"</div>
-    <div class="tipo i">${icon('up')} ${r.estado === 'Pendiente' ? 'Ingreso por recibir' : 'Ingreso'} · ${esc(r.fuente)}</div>
-    <div class="fl"><span>Valor bruto</span><input id="e-bruto" inputmode="numeric" style="width:140px;text-align:right" value="${r.bruto.toLocaleString('es-CO')}"></div>
-    <div class="fl"><span>Descuentos</span><input id="e-desc" inputmode="numeric" style="width:140px;text-align:right" value="${r.descuento.toLocaleString('es-CO')}"></div>
-    <div class="fl tot"><span>${r.estado === 'Pendiente' ? 'Te quedará' : 'Te queda'}</span><b id="v-neto"></b></div>
+    <div class="tipo i">${icon('up')} ${pend ? 'Ingreso por recibir' : 'Ingreso'} · ${esc(r.fuente)}</div>
+    ${campo('e-bruto', 'Valor bruto', r.bruto)}
+    ${campo('e-desc', 'Descuentos', r.descuento)}
+    ${campo('e-neto', pend ? 'Te llegará' : 'Te llegó', r.bruto - r.descuento, true)}
     <div class="fl"><span>Diezmo sugerido (10% del bruto)</span><b id="v-diezmo"></b></div>
-    ${r.estado === 'Pendiente' ? '<div class="fl"><span>Estado</span><b style="color:var(--warn)">Pendiente de pago</b></div>' : ''}
+    <div class="fl"><span>Cuenta para el presupuesto de</span><input id="e-cmes" type="month" style="width:150px" value="${esc(r.cuentaMes || (r.fecha || hoyISO()).slice(0, 7))}"></div>
+    ${pend ? '<div class="fl"><span>Estado</span><b style="color:var(--warn)">Pendiente de pago</b></div>' : ''}
     ${r.fuente === 'Sueldo' ? `<div class="sw" id="sw"><span>Guardar como sueldo fijo</span><i class="tg${guardarSueldo ? ' on' : ''}"></i></div>` : ''}
-    ${r.estado === 'Pendiente' ? '<p class="muted">Cuando digas que ya pagaron, pasa a recibido.</p>' : ''}
+    ${pend ? '<p class="muted">Cuando digas que ya pagaron, pasa a recibido.</p>' : ''}
     ${r.confianza === 'baja' ? '<p class="muted">Revisa los valores antes de confirmar.</p>' : ''}
     <div class="acts"><button class="btn sec" data-cerrar>Rechazar</button><button class="btn" id="ok">Confirmar</button></div>`);
-  pinta(); ['e-bruto','e-desc'].forEach(id => $(id).oninput = pinta);
+  $('v-diezmo').textContent = pesos(r.bruto * 0.1);
+  ['e-bruto','e-desc','e-neto'].forEach(id => $(id).oninput = () => { const v = num($(id).value); $(id).value = v ? v.toLocaleString('es-CO') : ''; cambio(id); });
   if ($('sw')) $('sw').onclick = () => { guardarSueldo = !guardarSueldo; $('sw').querySelector('.tg').classList.toggle('on', guardarSueldo); };
   $('ok').onclick = () => guardar({ tipo:'Ingreso', fuente:r.fuente, bruto:num($('e-bruto').value), descuento:num($('e-desc').value),
-    estado:r.estado, fecha:r.fecha || hoyISO(), nota:r.nota || '', texto:r.texto, guardarSueldo }, r.estado === 'Pendiente' ? 'Ingreso por recibir guardado' : 'Ingreso guardado');
+    estado:r.estado, fecha:r.fecha || hoyISO(), cuentaMes:$('e-cmes').value, nota:r.nota || '', texto:r.texto, guardarSueldo },
+    pend ? 'Ingreso por recibir guardado' : 'Ingreso guardado' + ($('e-cmes').value !== (r.fecha || hoyISO()).slice(0, 7) ? ', cuenta para ' + MESL[Number($('e-cmes').value.slice(5)) - 1] : ''));
 }
 
 function hojaRecibido(r){
