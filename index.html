@@ -45,7 +45,7 @@ section{flex:1;display:flex;flex-direction:column}
 .hint{font-weight:600;font-size:14px}
 .halo.on ~ .hint{color:var(--accent)}
 .lv{font-size:13px;font-style:italic;color:var(--muted);text-align:center;min-height:18px;padding:0 10px}
-.rr{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13px;color:var(--muted)}.rr span{flex:1;color:var(--ink)}
+.rr{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13px;color:var(--muted)}.rr .tx{flex:1;min-width:0;color:var(--ink)}.rr .mi{flex:none}.rr b{flex:none}
 .rr .ic{width:15px;height:15px}
 /* Hoja flotante */
 .dim{position:fixed;inset:0;background:rgba(10,12,30,.45);z-index:20}
@@ -709,7 +709,7 @@ function iconoMov(x){
 function pintarRecientes(lista){
   if (lista) guardarCache('recientes', lista);
   $('recientes').innerHTML = lista && lista.length ? lista.map(x =>
-    `<div class="rr">${iconoMov(x)}<span>${esc(x.nota)}</span><b class="${x.tipo === 'Ingreso' ? 'pos' : ''}">${x.tipo === 'Ingreso' ? '+' : ''}${pesos(x.valor)}</b></div>`).join('') : 'Aún no hay registros.';
+    `<div class="rr">${iconoMov(x)}<span class="tx">${esc(x.nota)}</span><b class="${x.tipo === 'Ingreso' ? 'pos' : ''}">${x.tipo === 'Ingreso' ? '+' : ''}${pesos(x.valor)}</b></div>`).join('') : 'Aún no hay registros.';
 }
 
 /* ---------- Resumen y movimientos ---------- */
