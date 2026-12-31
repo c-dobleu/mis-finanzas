@@ -188,6 +188,8 @@ section{flex:1;display:flex;flex-direction:column}
 select.full{width:100%}
 .sld{margin-top:12px}.sld b{font-size:24px;display:block}.sbar{height:7px;border-radius:4px;background:var(--bar);overflow:hidden;margin:8px 0 5px;display:flex}.sbar div{height:100%}.sbar div+div{background:var(--oro)}
 .sln{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.apn{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:10px;align-items:end;border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-size:11px;color:var(--muted);min-height:34px}
+.apn>span:only-child{grid-column:1/-1;text-align:center;align-self:center}.apn .am{font-size:14px;color:var(--ink)}.apn span b{display:block;font-size:13px;color:var(--ink)}
 /* Nuevas vistas */
 .seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:10px}
 .seg button{flex:1;border:0;background:none;border-radius:8px;padding:7px;font-size:13px;color:var(--muted);cursor:pointer}
@@ -312,6 +314,7 @@ select.full{width:100%}
         <b style="font-size:19px" id="a-total">—</b> <span id="a-pct" style="font-size:12px"></span>
         <svg id="a-chart" viewBox="0 0 300 120" width="100%" style="margin-top:10px"></svg>
         <div class="lgd"><span><i style="background:var(--accent)"></i>Gastos</span><span><i style="background:var(--oro)"></i>Ingresos</span></div>
+        <div class="apn" id="a-pan"><span class="muted">Toca un mes para ver sus cifras</span></div>
       </div>
       <div class="card sld"><div class="muted" style="font-size:12px">Saldo del año</div><b id="a-sal">—</b>
         <div class="sbar"><div id="a-bg"></div><div id="a-bs"></div></div>
@@ -844,12 +847,21 @@ function pintarAnio(a){
   pintarSaldo('a', a.saldo, a.gastos, a.ingresos, 'recibiste en el año');
   const W = 300, H = 100, max = Math.max(1, ...a.meses.map(m => Math.max(m.ingresos, m.gastos))) * 1.05, cw = W / 12, bw = cw * .34;
   const pts = a.meses.map((m, i) => [i * cw + cw / 2, H - m.ingresos / max * H]);
-  $('a-chart').innerHTML = a.meses.map((m, i) => {
-    const x = i * cw + cw / 2, hg = m.gastos / max * H, b2 = cw * .5;
-    return `<rect x="${(x - b2 / 2).toFixed(1)}" y="${(H - hg).toFixed(1)}" width="${b2.toFixed(1)}" height="${hg.toFixed(1)}" rx="2" fill="var(--accent)"/>` +
-      `<text x="${x.toFixed(1)}" y="${H + 14}" text-anchor="middle" font-size="10" fill="var(--muted)">${MESES[i]}</text>`;
-  }).join('') + `<polyline points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--oro)" stroke-width="2.5" stroke-linejoin="round"/>` +
-    pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="var(--oro)"/>`).join('');
+  const dibujar = sel => {
+    $('a-chart').innerHTML = (sel >= 0 ? `<rect x="${(sel * cw + 1).toFixed(1)}" y="0" width="${(cw - 2).toFixed(1)}" height="${H}" rx="4" fill="var(--soft)"/>` : '') +
+      a.meses.map((m, i) => {
+        const x = i * cw + cw / 2, hg = m.gastos / max * H, b2 = cw * .5, op = sel < 0 || sel === i ? 1 : .35;
+        return `<rect x="${(x - b2 / 2).toFixed(1)}" y="${(H - hg).toFixed(1)}" width="${b2.toFixed(1)}" height="${hg.toFixed(1)}" rx="2" fill="var(--accent)" opacity="${op}"/>` +
+          `<text x="${x.toFixed(1)}" y="${H + 14}" text-anchor="middle" font-size="10" fill="${sel === i ? 'var(--ink)' : 'var(--muted)'}" font-weight="${sel === i ? 700 : 400}">${MESES[i]}</text>`;
+      }).join('') + `<polyline points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--oro)" stroke-width="2.5" stroke-linejoin="round"/>` +
+      pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${sel === i ? 4.2 : 2.6}" fill="var(--oro)"${sel === i ? ' stroke="var(--card)" stroke-width="1.5"' : ''}/>`).join('') +
+      a.meses.map((m, i) => `<rect data-m="${i}" x="${(i * cw).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H + 18}" fill="transparent" style="cursor:pointer"/>`).join('');
+    $('a-chart').querySelectorAll('[data-m]').forEach(r => r.onclick = () => { const k = Number(r.dataset.m); dibujar(k === sel ? -1 : k); });
+    if (sel < 0) { $('a-pan').innerHTML = '<span class="muted">Toca un mes para ver sus cifras</span>'; return; }
+    const m = a.meses[sel], d = m.ingresos - m.gastos;
+    $('a-pan').innerHTML = `<b class="am">${MESL[sel].replace(/^./, c => c.toUpperCase())}</b><span>Ingresos<b>${pesos(m.ingresos)}</b></span><span>Gastos<b>${pesos(m.gastos)}</b></span><span>${d < 0 ? 'Faltó' : 'Sobró'}<b class="${d < 0 ? 'neg' : ''}">${pesos(Math.abs(d))}</b></span>`;
+  };
+  dibujar(-1);
   $('a-bloques').innerHTML = a.categorias.map(bloqueAnillo).join('');
   document.querySelectorAll('#a-bloques [data-cat]').forEach(b => b.onclick = () => abrirDetalle(b.dataset.cat, String(a.anio)));
 }
@@ -994,7 +1006,7 @@ function pintarTarjetas(lista){
   $('t-pila').querySelectorAll('.pl').forEach(el => el.onclick = () => { if (el.dataset.t !== tarjFrente) { tarjFrente = el.dataset.t; pintarTarjetas(TARJ); } });
   // La altura real de la tarjeta de adelante, para que no tape los detalles de abajo
   const ajustar = () => { const fr = $('t-pila').lastElementChild; if (fr && fr.offsetHeight) $('t-pila').style.height = (paso * (orden.length - 1) + fr.offsetHeight + 14) + 'px'; };
-  ajustar(); requestAnimationFrame(ajustar); setTimeout(ajustar, 300);
+  ajustar(); setTimeout(ajustar, 50); setTimeout(ajustar, 300);
   const t = lista.find(x => x.id === tarjFrente), u = t.ultimo;
   $('t-info').innerHTML = `<div class="fl"><span>Día de corte</span><b>${t.corte} de cada mes</b></div>
     <div class="fl"><span>Día límite de pago</span><b>${t.pago} del mes siguiente</b></div>
