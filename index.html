@@ -992,6 +992,9 @@ function pintarTarjetas(lista){
   $('t-pila').style.height = (paso * (orden.length - 1) + 165) + 'px';
   $('t-pila').innerHTML = orden.map((t, i) => plastico(t, i < orden.length - 1).replace('class="pl', `style="top:${i * paso}px;z-index:${i + 1}" class="pl`)).join('');
   $('t-pila').querySelectorAll('.pl').forEach(el => el.onclick = () => { if (el.dataset.t !== tarjFrente) { tarjFrente = el.dataset.t; pintarTarjetas(TARJ); } });
+  // La altura real de la tarjeta de adelante, para que no tape los detalles de abajo
+  const ajustar = () => { const fr = $('t-pila').lastElementChild; if (fr && fr.offsetHeight) $('t-pila').style.height = (paso * (orden.length - 1) + fr.offsetHeight + 14) + 'px'; };
+  ajustar(); requestAnimationFrame(ajustar); setTimeout(ajustar, 300);
   const t = lista.find(x => x.id === tarjFrente), u = t.ultimo;
   $('t-info').innerHTML = `<div class="fl"><span>Día de corte</span><b>${t.corte} de cada mes</b></div>
     <div class="fl"><span>Día límite de pago</span><b>${t.pago} del mes siguiente</b></div>
