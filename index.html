@@ -347,9 +347,10 @@ select.full{width:100%}
     <div class="seg" id="s-seg"><button data-p="mes" class="sel">Mes</button><button data-p="anio">Año</button></div>
     <div class="card sem"><div class="luces"><i style="background:var(--bad)" data-l="bad"></i><i style="background:var(--warn)" data-l="warn"></i><i style="background:var(--ok)" data-l="ok"></i></div>
       <div style="flex:1"><b style="font-size:17px" id="s-et">—</b><div class="muted" id="s-fr" style="font-size:13px"></div></div></div>
-    <div class="card"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><svg class="ic" style="color:var(--accent)"><use href="#i-heart"/></svg><b id="s-dzt">Diezmo</b></div>
+    <div class="card"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><svg class="ic" style="color:var(--oro)"><use href="#i-heart"/></svg><b id="s-dzt">Diezmo</b></div>
       <div class="fds"><div><small>Sugerido (10% del bruto)</small><b id="s-dzs">—</b></div><div><small>Registrado</small><b id="s-dzr">—</b></div></div>
       <div class="fdb" style="margin-top:10px"><div id="s-dzb"></div></div><div class="fdn" id="s-dzn"></div></div>
+    <div class="muted sl" style="margin:2px 2px 6px">Indicadores</div>
     <div class="card" id="s-ind"></div>
     <div class="card"><div class="muted sl" style="margin-bottom:4px">Qué mejorar</div><div id="s-rec" class="muted">Cargando…</div></div>
   </section>
@@ -1271,9 +1272,9 @@ function pintarSalud(s){
   $('s-dzt').textContent = 'Diezmo · ' + (s.esAnio ? s.periodo : MESL[Number(s.periodo.slice(5)) - 1]);
   $('s-dzs').textContent = pesos(s.diezmo.sugerido); $('s-dzr').textContent = pesos(s.diezmo.registrado);
   const dz = s.diezmo.sugerido ? s.diezmo.registrado / s.diezmo.sugerido : 1;
-  $('s-dzb').style.width = Math.min(dz, 1) * 100 + '%'; $('s-dzb').style.background = dz >= .95 ? 'var(--ok)' : dz >= .5 ? 'var(--warn)' : 'var(--bad)';
+  $('s-dzb').style.width = Math.min(dz, 1) * 100 + '%'; $('s-dzb').style.background = 'var(--accent)';
   $('s-dzn').textContent = dz >= .95 ? 'Al día' : 'Faltan ' + pesos(s.diezmo.sugerido - s.diezmo.registrado);
-  $('s-ind').innerHTML = s.indicadores.map(i => `<div class="ind"><i class="pt ${i.nivel}"></i><span>${esc(i.nombre)}</span><b class="${i.nivel === 'bad' ? 'neg' : ''}">${esc(i.valor)}</b></div>`).join('');
+  $('s-ind').innerHTML = s.indicadores.map(i => `<div class="ind"><i class="pt ${i.nivel}"></i><span>${esc(i.nombre)}</span><b>${esc(i.valor)}</b></div>`).join('');
   $('s-rec').innerHTML = s.consejo.recomendaciones.length ? s.consejo.recomendaciones.map(r => `<div class="rec">${icon('check')}<span style="color:var(--ink)">${esc(r)}</span></div>`).join('') : 'Sin recomendaciones por ahora.';
 }
 
