@@ -137,7 +137,7 @@ section{flex:1;display:flex;flex-direction:column}
 .rec{display:flex;gap:8px;font-size:13.5px;padding:5px 0}.rec .ic{color:var(--accent);margin-top:2px}
 .cp{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}.cp:last-child{border-bottom:0}
 .cpi{width:32px;height:32px;border-radius:9px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;color:var(--accent)}
-.cpi.ok{color:var(--ok)}.cpi.warn{color:var(--warn)}.cpi.bad{color:var(--bad)}.cpi.sin{color:var(--muted)}
+.cpi.ok{color:var(--accent)}.cpi.warn{color:var(--oro)}.cpi.bad{color:var(--bad)}.cpi.sin{color:var(--muted)}
 .hb{height:4px;border-radius:2px;background:var(--bar);margin-top:6px;overflow:hidden}.hb div{height:100%}
 .banner{display:flex;gap:10px;align-items:center;background:var(--accent);color:#fff;border-radius:14px;padding:11px 12px;margin-bottom:10px}
 .banner .muted{color:inherit;opacity:.85}.banner .ic{width:26px;height:26px}
@@ -159,7 +159,7 @@ section{flex:1;display:flex;flex-direction:column}
 .foto .cpi{width:42px;height:50px}
 .tag{font-size:10.5px;border-radius:10px;padding:1px 6px;background:var(--soft);color:var(--accent);margin-left:4px;white-space:nowrap}
 .mv1{display:flex;align-items:center;gap:6px}.mv1 .mc{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mi{display:flex;color:var(--muted)}.mi .ic{width:17px;height:17px}
+.mi{display:flex;color:var(--muted)}.mi .ic{width:17px;height:17px}.mi.pg .ic{width:22px;height:22px}
 
 /* Dorado del fondo, moneda y categorías */
 .banner.oro{background:var(--card);color:var(--ink);border:1.5px solid var(--oro)}.banner.oro .btn{background:var(--soft)!important;color:var(--accent)}.banner.oro>.ic{color:var(--oro)}
@@ -186,10 +186,12 @@ section{flex:1;display:flex;flex-direction:column}
 .kacts{display:flex;gap:8px;margin-top:10px}.kacts .btn{flex:1;padding:8px;font-size:13px}
 .kacts .btn.bad{background:none;border:1px solid var(--line);color:var(--bad)}
 select.full{width:100%}
+.sld b{font-size:24px;display:block}.sbar{height:7px;border-radius:4px;background:var(--bar);overflow:hidden;margin:8px 0 5px;display:flex}.sbar div{height:100%}.sbar div+div{background:var(--oro)}
+.sln{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
 /* Nuevas vistas */
 .seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:10px}
 .seg button{flex:1;border:0;background:none;border-radius:8px;padding:7px;font-size:13px;color:var(--muted);cursor:pointer}
-.seg button.sel{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(20,22,43,.1)}
+.seg button.sel{background:var(--accent);color:#fff;font-weight:700;box-shadow:0 1px 3px rgba(20,22,43,.15)}
 #anio{width:auto;padding:5px 8px;font-size:13px}
 .sqt[data-cat]{cursor:pointer}
 .vi{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
@@ -227,7 +229,7 @@ select.full{width:100%}
 <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
 <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5.2A2 2 0 0 1 8.4 9.4h7.2a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><path d="M5 20v1.5M19 20v1.5"/></symbol>
 <symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
-<symbol id="i-piggy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a6 5 0 0 1 11-2h2l1 2v3l-2 1-1 3h-2v-2H9v2H7l-1-3a5 5 0 0 1-1-4z"/><path d="M11 7V4"/></symbol>
+<symbol id="i-piggy" viewBox="1 1 31 28"><path d="M9.5 9.2 L11.6 4.6 L14.4 8.3 C16 7.9 17.6 7.8 19 8 C23.6 8.6 26.4 11.3 27 13.6 L29.6 13.8 C30.4 13.9 30.8 14.4 30.8 15.1 L30.8 17.3 C30.8 18 30.3 18.5 29.6 18.5 L27 18.6 C26.4 20.3 25 21.7 23.2 22.6 L23.2 26 L19.6 26 L19.4 23.6 C17.6 23.9 15.6 23.9 13.8 23.6 L13.6 26 L10 26 L10 22.4 C7.4 21 5.8 18.6 5.8 16 C5.8 13.4 7.2 11 9.5 9.2 Z" fill="currentColor"/><path d="M5.8 14.5 C3.8 14 3.4 12 4.8 11.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
 <symbol id="i-cog2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></symbol>
 <symbol id="i-tire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol>
@@ -299,22 +301,20 @@ select.full{width:100%}
     <div class="gdots" id="gdots"><i class="on"></i><i></i></div>
     <div class="muted sl" style="margin:2px 2px 6px">Te queda por categoría</div>
     <div class="sqg" id="bloques"></div>
-    <div class="kp">
-      <div class="k"><small>Ingresos recibidos</small><b id="k-ing">—</b></div>
-      <div class="k"><small>Saldo del mes</small><b id="k-sal">—</b></div>
-    </div>
+    <div class="card sld"><div class="muted" style="font-size:12px">Saldo del mes</div><b id="k-sal">—</b>
+      <div class="sbar"><div id="k-bg"></div><div id="k-bs"></div></div>
+      <div class="sln"><span id="k-gas">—</span><span id="k-ing">—</span></div></div>
     </div>
     <div id="r-anio" class="hide">
       <div class="card">
         <div class="muted">Gastado en el año</div>
         <b style="font-size:19px" id="a-total">—</b> <span id="a-pct" style="font-size:12px"></span>
-        <div class="kp" style="margin-top:8px">
-          <div class="k"><small>Ingresos</small><b id="a-ing">—</b></div>
-          <div class="k"><small>Saldo del año</small><b id="a-sal">—</b></div>
-        </div>
         <svg id="a-chart" viewBox="0 0 300 120" width="100%" style="margin-top:10px"></svg>
-        <div class="lgd"><span><i style="background:var(--ok)"></i>Ingresos</span><span><i style="background:var(--accent)"></i>Gastos</span></div>
+        <div class="lgd"><span><i style="background:var(--accent)"></i>Gastos</span><span><i style="background:var(--oro)"></i>Ingresos</span></div>
       </div>
+      <div class="card sld"><div class="muted" style="font-size:12px">Saldo del año</div><b id="a-sal">—</b>
+        <div class="sbar"><div id="a-bg"></div><div id="a-bs"></div></div>
+        <div class="sln"><span id="a-gas">—</span><span id="a-ing">—</span></div></div>
       <div class="muted sl" style="margin:2px 2px 6px">Te queda en el año por categoría</div>
       <div class="sqg" id="a-bloques"></div>
     </div>
@@ -752,7 +752,7 @@ async function guardar(mov, mensaje, despues){
 
 function iconoMov(x){
   if (x.tipo === 'Ingreso') return `<span class="mi" style="color:var(--ok)">${icon('up')}</span>`;
-  if (x.tipo === 'Apartado') return `<span class="mi" style="color:var(--oro)">${icon('piggy')}</span>`;
+  if (x.tipo === 'Apartado') return `<span class="mi pg" style="color:var(--oro)">${icon('piggy')}</span>`;
   if (x.tipo === 'Pago tarjeta') return `<span class="mi" style="color:${colorTarj(x.tarjeta)}">${icon('paid')}</span>`;
   if (x.medio === 'Tarjeta de crédito') return `<span class="mi" style="color:${colorTarj(x.tarjeta)}">${icon('card')}</span>`;
   return `<span class="mi" style="color:var(--cash)">${icon('cash')}</span>`;
@@ -794,8 +794,7 @@ function pintar(r){
   pintarComparacion(r);
   $('bloques').innerHTML = r.categorias.map(bloqueAnillo).join('');
   document.querySelectorAll('#bloques [data-cat]').forEach(b => b.onclick = () => abrirDetalle(b.dataset.cat, $('mes').value));
-  $('k-ing').textContent = pesos(r.ingresos);
-  $('k-sal').textContent = pesos(r.saldo); $('k-sal').className = r.saldo < 0 ? 'neg' : '';
+  pintarSaldo('k', r.saldo, r.gastos, r.ingresos, 'recibiste');
 
   const apart = r.movimientos.filter(x => x.tipo === 'Apartado').reduce((a, x) => a + x.valor, 0);
   $('mst').innerHTML = `<span><span class="lb"><span style="display:flex;color:var(--accent)">${icon('down')}</span>Gastado</span><b>${pesos(r.gastos - apart)}</b></span><span><span class="lb"><span style="display:flex;color:var(--ok)">${icon('up')}</span>Ingresos</span><b>${pesos(r.ingresos)}</b></span><span><span class="lb">${cerditoLleno(14)}Al fondo</span><b>${pesos(apart)}</b></span>`;
@@ -825,20 +824,30 @@ function cargarVista(){
 }
 function corto(n){ const a = Math.abs(n); return a >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' M' : Math.round(n / 1e3) + ' mil'; }
 
+function pintarSaldo(k, saldo, gastos, ingresos, verbo){
+  $(k + '-sal').textContent = pesos(saldo); $(k + '-sal').className = saldo < 0 ? 'neg' : '';
+  const pasado = gastos > ingresos, base = Math.max(ingresos, gastos, 1);
+  // Si gastaste más de lo que entró: índigo hasta lo recibido y rojo lo que te pasaste
+  const a = pasado ? ingresos / base : gastos / base;
+  $(k + '-bg').style.width = a * 100 + '%'; $(k + '-bg').style.background = 'var(--accent)';
+  $(k + '-bs').style.width = (1 - a) * 100 + '%'; $(k + '-bs').style.background = pasado ? 'var(--bad)' : 'var(--oro)';
+  $(k + '-gas').textContent = 'Gastaste ' + pesos(gastos);
+  $(k + '-ing').textContent = pasado ? pesos(gastos - ingresos) + ' más de lo que ' + verbo : 'de ' + pesos(ingresos) + ' que ' + verbo;
+}
 function pintarAnio(a){
   $('titulo').innerHTML = COIN + 'Resumen ' + a.anio;
   $('a-total').textContent = pesos(a.gastos);
   const pct = a.presupuestoAnual ? Math.round(a.gastos / a.presupuestoAnual * 100) : 0;
   $('a-pct').innerHTML = `<span class="${pct > 100 ? 'neg' : 'muted'}">· ${pct}% del presupuesto anual</span>`;
-  $('a-ing').textContent = pesos(a.ingresos);
-  $('a-sal').textContent = pesos(a.saldo); $('a-sal').className = a.saldo < 0 ? 'neg' : '';
+  pintarSaldo('a', a.saldo, a.gastos, a.ingresos, 'recibiste en el año');
   const W = 300, H = 100, max = Math.max(1, ...a.meses.map(m => Math.max(m.ingresos, m.gastos))) * 1.05, cw = W / 12, bw = cw * .34;
+  const pts = a.meses.map((m, i) => [i * cw + cw / 2, H - m.ingresos / max * H]);
   $('a-chart').innerHTML = a.meses.map((m, i) => {
-    const x = i * cw + cw / 2, hi = m.ingresos / max * H, hg = m.gastos / max * H;
-    return `<rect x="${(x - bw - 1).toFixed(1)}" y="${(H - hi).toFixed(1)}" width="${bw.toFixed(1)}" height="${hi.toFixed(1)}" rx="1.5" fill="var(--ok)"/>` +
-      `<rect x="${(x + 1).toFixed(1)}" y="${(H - hg).toFixed(1)}" width="${bw.toFixed(1)}" height="${hg.toFixed(1)}" rx="1.5" fill="var(--accent)"/>` +
+    const x = i * cw + cw / 2, hg = m.gastos / max * H, b2 = cw * .5;
+    return `<rect x="${(x - b2 / 2).toFixed(1)}" y="${(H - hg).toFixed(1)}" width="${b2.toFixed(1)}" height="${hg.toFixed(1)}" rx="2" fill="var(--accent)"/>` +
       `<text x="${x.toFixed(1)}" y="${H + 14}" text-anchor="middle" font-size="10" fill="var(--muted)">${MESES[i]}</text>`;
-  }).join('');
+  }).join('') + `<polyline points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--oro)" stroke-width="2.5" stroke-linejoin="round"/>` +
+    pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="var(--oro)"/>`).join('');
   $('a-bloques').innerHTML = a.categorias.map(bloqueAnillo).join('');
   document.querySelectorAll('#a-bloques [data-cat]').forEach(b => b.onclick = () => abrirDetalle(b.dataset.cat, String(a.anio)));
 }
@@ -1269,6 +1278,7 @@ function pintarSalud(s){
 
 /* ---------- Mi carro ---------- */
 let CARRO = null;
+const colCarro = e => e === 'ok' ? 'var(--accent)' : e === 'warn' ? 'var(--oro)' : `var(--${e})`;
 function pintarCarro(c){
   CARRO = c;
   $('titulo').lastChild.textContent = c.nombre || 'Mi carro';
@@ -1276,11 +1286,11 @@ function pintarCarro(c){
   $('c-kms').textContent = c.km ? 'Actualizado el ' + fmtD(c.fechaKm) + ' · ~' + c.kmMes.toLocaleString('es-CO') + ' km al mes' : 'Dímelo para calcular los próximos cambios';
   const p = c.proximo;
   $('c-prox').classList.toggle('hide', !p);
-  if (p) { $('c-prox').style.borderColor = p.estado === 'ok' ? '' : `var(--${p.estado})`; $('c-prox').innerHTML = `<span class="cpi ${p.estado}">${icon(p.icono)}</span><div style="flex:1;font-size:13.5px"><b>Próximo: ${esc(p.nombre.toLowerCase())}</b><div class="muted">${p.proximoKm ? 'A los ' + p.proximoKm.toLocaleString('es-CO') + ' km, ' : ''}cerca del ${fmtD(p.proxima)}</div></div>`; }
+  if (p) { $('c-prox').style.borderColor = p.estado === 'ok' ? '' : colCarro(p.estado); $('c-prox').innerHTML = `<span class="cpi ${p.estado}">${icon(p.icono)}</span><div style="flex:1;font-size:13.5px"><b>Próximo: ${esc(p.nombre.toLowerCase())}</b><div class="muted">${p.proximoKm ? 'A los ' + p.proximoKm.toLocaleString('es-CO') + ' km, ' : ''}cerca del ${fmtD(p.proxima)}</div></div>`; }
   $('c-comp').innerHTML = c.componentes.map(x => `<div class="cp" data-id="${esc(x.id)}"><span class="cpi ${x.estado}">${icon(x.icono)}</span><div style="flex:1;min-width:0">
-    <div style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:13.5px">${esc(x.nombre)}</b><span class="muted" style="color:${x.estado === 'ok' || x.estado === 'sin' ? 'var(--muted)' : `var(--${x.estado})`}">${x.estado === 'sin' ? 'Sin dato' : esc(x.texto)}</span></div>
+    <div style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:13.5px">${esc(x.nombre)}</b><span class="muted" style="color:${x.estado === 'ok' || x.estado === 'sin' ? 'var(--muted)' : colCarro(x.estado)}">${x.estado === 'sin' ? 'Sin dato' : esc(x.texto)}</span></div>
     <div class="muted" style="font-size:11.5px">${x.ultimaFecha || x.ultimoKm ? 'Último: ' + [x.ultimoKm ? x.ultimoKm.toLocaleString('es-CO') + ' km' : '', fmtD(x.ultimaFecha)].filter(Boolean).join(' · ') + ' · ' : ''}${x.tipo === 'km' ? 'cada ' + (x.cadaKm || 0).toLocaleString('es-CO') + ' km' : x.tipo === 'vence' ? (x.proxima ? 'vence el ' + fmtD(x.proxima) : 'toca para poner la fecha') : 'cada ' + x.cadaMeses + ' meses'}</div>
-    ${x.estado !== 'sin' ? `<div class="hb"><div style="width:${Math.round(x.avance * 100)}%;background:var(--${x.estado})"></div></div>` : ''}</div></div>`).join('');
+    ${x.estado !== 'sin' ? `<div class="hb"><div style="width:${Math.round(x.avance * 100)}%;background:${colCarro(x.estado)}"></div></div>` : ''}</div></div>`).join('');
   document.querySelectorAll('#c-comp .cp').forEach(el => el.onclick = () => hojaComponente(c.componentes.find(x => x.id === el.dataset.id)));
   $('c-ga').textContent = 'Gastado en el carro ' + c.anio; $('c-gt').textContent = pesos(c.gastoAnio); $('c-gs').textContent = pesos(c.sinGasolina);
   $('c-hist').innerHTML = c.historial.length ? c.historial.map((x, i) => `<div class="mov" data-i="${i}" style="display:block;cursor:pointer"><div class="mv1"><b>${pesos(x.valor)}</b><span class="mc">${esc(x.nota || x.subcategoria)}</span>${iconoMov(Object.assign({ tipo: 'Gasto' }, x))}</div>
