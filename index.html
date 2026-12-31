@@ -9,8 +9,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--c-indigo:#6366f1;--c-lima:#65a30d;--c-coral:#f43f5e;--c-ambar:#f28c18;--c-cielo:#0284c7;--c-lila:#a855f7;--pl-a:#eef0ff;--pl-b:#dfe3fb;--pl-ba:#e3e6fa;--pl-bb:#d3d8f3;--pl-bd:#c9cff0;--pl-ink:#14162b;--pl-mut:#646a86;--pl-chip:rgba(255,255,255,.75);--bg:#f5f6fb;--card:#fff;--ink:#14162b;--muted:#646a86;--line:#e4e6f0;--accent:#4f46e5;--accent-rgb:79,70,229;--soft:#ecebfd;--ok:#65a30d;--warn:#f28c18;--oro:#dcae48;--oro-soft:#fdf7e8;--oro-ink:#5c3a02;--cash:#4d9a6a;--bad:#e11d48;--bad-soft:#fde7ec;--bar:#dfe1ee}
-@media (prefers-color-scheme: dark){:root{--c-indigo:#818cf8;--c-lima:#a3e635;--c-coral:#fb7185;--c-ambar:#fbae4a;--c-cielo:#38bdf8;--c-lila:#c084fc;--pl-a:#262a50;--pl-b:#14162b;--pl-ba:#3a3f6e;--pl-bb:#2a2e55;--pl-bd:rgba(255,255,255,.14);--pl-ink:#e6e8f5;--pl-mut:#a9aecb;--pl-chip:rgba(255,255,255,.1);--bg:#111325;--card:#1a1d33;--ink:#e6e8f5;--muted:#9a9fbd;--line:#2a2e4a;--accent:#818cf8;--accent-rgb:129,140,248;--soft:#23264a;--ok:#a3e635;--warn:#fbae4a;--oro:#e3b956;--oro-soft:#2c2617;--oro-ink:#f3e2b5;--cash:#7cc49a;--bad:#fb7185;--bad-soft:#3d1a26;--bar:#2a2e4a}}
+:root{--c-indigo:#6366f1;--c-lima:#65a30d;--c-coral:#f43f5e;--c-ambar:#f28c18;--c-cielo:#0284c7;--c-lila:#a855f7;--pl-a:#eef0ff;--pl-b:#dfe3fb;--pl-ba:#e3e6fa;--pl-bb:#d3d8f3;--pl-bd:#c9cff0;--pl-ink:#14162b;--pl-mut:#646a86;--pl-chip:rgba(255,255,255,.75);--bg:#f5f6fb;--card:#fff;--ink:#14162b;--muted:#646a86;--line:#e4e6f0;--accent:#4f46e5;--accent-rgb:79,70,229;--soft:#ecebfd;--ok:#65a30d;--warn:#f28c18;--oro:#dcae48;--accent-mid:#8b8ff0;--oro-soft:#fdf7e8;--oro-ink:#5c3a02;--cash:#4d9a6a;--bad:#e11d48;--bad-soft:#fde7ec;--bar:#dfe1ee}
+@media (prefers-color-scheme: dark){:root{--c-indigo:#818cf8;--c-lima:#a3e635;--c-coral:#fb7185;--c-ambar:#fbae4a;--c-cielo:#38bdf8;--c-lila:#c084fc;--pl-a:#262a50;--pl-b:#14162b;--pl-ba:#3a3f6e;--pl-bb:#2a2e55;--pl-bd:rgba(255,255,255,.14);--pl-ink:#e6e8f5;--pl-mut:#a9aecb;--pl-chip:rgba(255,255,255,.1);--bg:#111325;--card:#1a1d33;--ink:#e6e8f5;--muted:#9a9fbd;--line:#2a2e4a;--accent:#818cf8;--accent-rgb:129,140,248;--soft:#23264a;--ok:#a3e635;--warn:#fbae4a;--oro:#e3b956;--accent-mid:#7b80d8;--oro-soft:#2c2617;--oro-ink:#f3e2b5;--cash:#7cc49a;--bad:#fb7185;--bad-soft:#3d1a26;--bar:#2a2e4a}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.4}
@@ -186,7 +186,7 @@ section{flex:1;display:flex;flex-direction:column}
 .kacts{display:flex;gap:8px;margin-top:10px}.kacts .btn{flex:1;padding:8px;font-size:13px}
 .kacts .btn.bad{background:none;border:1px solid var(--line);color:var(--bad)}
 select.full{width:100%}
-.sld b{font-size:24px;display:block}.sbar{height:7px;border-radius:4px;background:var(--bar);overflow:hidden;margin:8px 0 5px;display:flex}.sbar div{height:100%}.sbar div+div{background:var(--oro)}
+.sld{margin-top:12px}.sld b{font-size:24px;display:block}.sbar{height:7px;border-radius:4px;background:var(--bar);overflow:hidden;margin:8px 0 5px;display:flex}.sbar div{height:100%}.sbar div+div{background:var(--oro)}
 .sln{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
 /* Nuevas vistas */
 .seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:10px}
@@ -830,7 +830,7 @@ function pintarSaldo(k, saldo, gastos, ingresos, verbo){
   const pasado = gastos > ingresos, base = Math.max(ingresos, gastos, 1);
   // Si gastaste más de lo que entró: índigo hasta lo recibido y rojo lo que te pasaste
   const a = pasado ? ingresos / base : gastos / base;
-  $(k + '-bg').style.width = a * 100 + '%'; $(k + '-bg').style.background = 'var(--accent)';
+  $(k + '-bg').style.width = a * 100 + '%'; $(k + '-bg').style.background = pasado ? 'var(--accent-mid)' : 'var(--accent)';
   $(k + '-bs').style.width = (1 - a) * 100 + '%'; $(k + '-bs').style.background = pasado ? 'var(--bad)' : 'var(--oro)';
   $(k + '-gas').textContent = 'Gastaste ' + pesos(gastos);
   $(k + '-ing').textContent = pasado ? pesos(gastos - ingresos) + ' más de lo que ' + verbo : 'de ' + pesos(ingresos) + ' que ' + verbo;
