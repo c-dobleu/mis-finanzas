@@ -92,7 +92,7 @@ section{flex:1;display:flex;flex-direction:column}
 .it{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px;cursor:pointer;user-select:none}
 .cb{width:21px;height:21px;border:1.6px solid var(--muted);border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none}
 .cb .ic{width:14px;height:14px}
-.it.ok .cb{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.it.ok .cb{background:var(--oro);border-color:var(--oro);color:#fff}
 .it.ok .nm{text-decoration:line-through;color:var(--muted)}
 .nm{flex:1}.qt{color:var(--muted);font-size:12px}
 .mic2{width:50px;height:50px;border-radius:50%;border:2px solid rgba(79,70,229,.18);background:#fff;color:#4f46e5;display:flex;align-items:center;justify-content:center;flex:none;touch-action:none}
@@ -149,7 +149,7 @@ section{flex:1;display:flex;flex-direction:column}
 .fdb{height:6px;border-radius:3px;background:var(--bar);overflow:hidden}.fdb div{height:100%;background:var(--accent);border-radius:3px;transition:width .2s}
 .fdn{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 .it2{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.it2:last-child{border-bottom:0}
-.it2 .cb{cursor:pointer}.it2 .nm{flex:1;cursor:pointer}.it2.ok .nm{color:var(--muted);text-decoration:line-through}.it2.ok .cb{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.it2 .cb{cursor:pointer}.it2 .nm{flex:1;cursor:pointer}.it2.ok .nm{color:var(--muted);text-decoration:line-through}.it2.ok .cb{background:var(--oro);border-color:var(--oro);color:#fff}.it2.sel .cb{border:2px solid var(--oro);background:var(--oro-soft);color:var(--oro)}.it2.sel .nm{font-weight:600}
 .chipsel{display:flex;gap:6px;flex-wrap:wrap}.chipsel button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 10px;font-size:12.5px;display:flex;gap:6px;align-items:center;cursor:pointer}
 .chipsel button.sel{border-color:var(--accent);background:var(--soft);font-weight:700}.chipsel i{width:9px;height:9px;border-radius:50%;display:block}
 .colores{display:flex;gap:10px}.colores i{width:30px;height:30px;border-radius:50%;display:block;cursor:pointer}.colores i.sel{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
@@ -171,7 +171,7 @@ section{flex:1;display:flex;flex-direction:column}
 #titulo .chd{margin:0 10px 0 auto;flex:none;font-size:12px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:20px;padding:3px 10px}
 .tabs button.sel{position:relative}.tabs button.sel:after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--oro)}
 .sl{display:flex;align-items:center;gap:7px}.sl:before{content:"";width:11px;height:2px;border-radius:2px;background:var(--oro);flex:none}
-.mst{display:flex;justify-content:space-between;background:var(--oro-soft);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:var(--muted)}.mst b{display:block;font-size:14px;color:var(--ink)}
+.mst{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:var(--muted)}.mst>span{display:flex;flex-direction:column}.mst .lb{display:flex;align-items:center;gap:4px}.mst .lb .ic{width:13px;height:13px}.mst b{font-size:14.5px;color:var(--ink)}
 .gsl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;margin-bottom:4px}.gsl::-webkit-scrollbar{display:none}
 .gsl>.card{flex:0 0 100%;scroll-snap-align:start;margin-bottom:0}
 .gdots{display:flex;gap:5px;justify-content:center;margin:6px 0 10px}.gdots i{width:6px;height:6px;border-radius:3px;background:var(--bar);display:block;transition:width .2s}.gdots i.on{width:14px;background:var(--accent)}
@@ -270,7 +270,8 @@ select.full{width:100%}
       <div class="lv" id="vivo"></div>
       <button class="link" id="escribir"><svg class="ic"><use href="#i-kbd"/></svg>Escribir</button>
     </div>
-    <div class="banner oro hide" id="fondo-card" style="cursor:pointer"><span id="fc-pig" style="display:flex"></span><div style="flex:1"><b style="font-size:14px" id="fc-t">Aparta para el fondo</b><div class="muted" style="font-size:12px" id="fc-s"></div></div><span>›</span></div>
+    <div class="card hide" id="fondo-card"><div style="display:flex;gap:10px;align-items:center"><span id="fc-pig" style="display:flex"></span><div style="flex:1"><div class="muted" style="font-size:12px">Para el fondo este mes</div><b style="font-size:16px" id="fc-t">—</b></div><button class="btn" id="fc-ap" style="padding:7px 12px;font-size:13px">Apartar</button></div>
+      <div class="fdb oro" style="margin-top:9px"><div id="fc-b"></div></div><div class="muted" style="font-size:12px;margin-top:5px" id="fc-s"></div></div>
     <div class="card hide" id="fijos-card" style="display:flex;gap:10px;align-items:center;cursor:pointer"><svg class="ic" style="color:var(--accent);width:21px;height:21px"><use href="#i-repeat"/></svg><div style="flex:1"><b style="font-size:14px" id="fj-t">Fijos del mes</b><div class="muted" id="fj-s"></div></div><span class="muted">›</span></div>
     <div class="card"><div class="muted sl" style="margin-bottom:4px">Últimos registros</div><div id="recientes" class="muted">Aún no hay registros.</div></div>
   </section>
@@ -386,7 +387,8 @@ select.full{width:100%}
   <section id="v-fijos" class="hide">
     <div class="fdb" style="margin:4px 0 10px"><div id="fx-b"></div></div>
     <div class="card" style="padding:4px 12px" id="fx-lista"></div>
-    <div class="muted" style="text-align:center;margin-bottom:8px">Al marcar uno se registra como gasto con su valor de siempre. Toca el nombre para cambiar su valor o sus datos.</div>
+    <button class="btn full hide" id="fx-ok" style="margin-bottom:8px"></button>
+    <div class="muted" style="text-align:center;margin-bottom:8px">Marca los que pagaste y regístralos todos juntos con el botón. Toca el nombre para cambiar su valor o sus datos.</div>
     <button class="btn sec full" id="fx-add" style="margin-bottom:10px">+ Agregar gasto fijo</button>
   </section>
 
@@ -796,7 +798,7 @@ function pintar(r){
   $('k-sal').textContent = pesos(r.saldo); $('k-sal').className = r.saldo < 0 ? 'neg' : '';
 
   const apart = r.movimientos.filter(x => x.tipo === 'Apartado').reduce((a, x) => a + x.valor, 0);
-  $('mst').innerHTML = `<span>Gastado<b>${pesos(r.gastos - apart)}</b></span><span>Ingresos<b>${pesos(r.ingresos)}</b></span><span>Al fondo<b>${pesos(apart)}</b></span>`;
+  $('mst').innerHTML = `<span><span class="lb"><span style="display:flex;color:var(--accent)">${icon('down')}</span>Gastado</span><b>${pesos(r.gastos - apart)}</b></span><span><span class="lb"><span style="display:flex;color:var(--ok)">${icon('up')}</span>Ingresos</span><b>${pesos(r.ingresos)}</b></span><span><span class="lb">${cerditoLleno(14)}Al fondo</span><b>${pesos(apart)}</b></span>`;
   MOVS = r.movimientos;
   $('movs').innerHTML = r.movimientos.length ? r.movimientos.map((x, i) => {
     const signo = x.tipo === 'Ingreso' ? '+' : '';
@@ -939,6 +941,7 @@ function cerdito(p, size){
     <rect x="0" y="${y}" width="34" height="30" fill="var(--oro)" clip-path="url(#${id})"/>
     <path d="M16 8.3 L20 8.4" stroke="${lleno ? '#7c4a03' : 'var(--ink)'}" stroke-width="1.4" stroke-linecap="round" opacity="${lleno ? 1 : .3}"/><circle cx="23.5" cy="13.3" r="1" fill="#14162b"/></svg>`;
 }
+function cerditoLleno(size){ return `<svg width="${size}" height="${Math.round(size * .9)}" viewBox="1.5 2 30 26" aria-hidden="true"><path d="${PIG}" fill="var(--oro)"/><path d="M5.8 14.5 C3.8 14 3.4 12 4.8 11.4" fill="none" stroke="var(--oro)" stroke-width="2" stroke-linecap="round"/></svg>`; }
 function bloqueAnillo(c){
   if (c.categoria === CAT_FONDO) return `<div class="sqt ring" data-cat="${esc(c.categoria)}"><div><small>${esc(c.categoria)}</small><b>${pesos(c.restante)}</b></div>${cerdito(c.presupuesto ? c.gastado / c.presupuesto : 0, 34)}</div>`;
   const r = c.presupuesto ? c.gastado / c.presupuesto : 0, R = 11, C = 2 * Math.PI * R;
@@ -1159,11 +1162,13 @@ function pintarFondoCard(f){
   const ver = f && f.activo && f.restante > 0;
   $('fondo-card').classList.toggle('hide', !ver);
   if (!ver) return;
-  $('fc-pig').innerHTML = cerdito(f.sugerido ? f.apartadoMes / f.sugerido : 0, 34);
-  $('fc-t').textContent = 'Aparta ' + pesos(f.restante) + ' al fondo';
-  $('fc-s').textContent = f.apartadoMes ? 'Ya apartaste ' + pesos(f.apartadoMes) + ' de ' + pesos(f.sugerido) + ' este mes' : 'Lo de este mes para los meses pesados';
+  const pr = f.sugerido ? f.apartadoMes / f.sugerido : 0;
+  $('fc-pig').innerHTML = cerdito(pr, 38);
+  $('fc-t').textContent = 'Faltan ' + pesos(f.restante);
+  $('fc-b').style.width = Math.min(pr, 1) * 100 + '%';
+  $('fc-s').textContent = pesos(f.apartadoMes) + ' de ' + pesos(f.sugerido);
 }
-$('fondo-card').onclick = () => hojaApartado(0, FONDO, '');
+$('fc-ap').onclick = () => hojaApartado(0, FONDO, '');
 function pintarFijosCard(f){
   if (!f || !f.total) { $('fijos-card').classList.add('hide'); return; }
   $('fijos-card').classList.remove('hide');
@@ -1173,22 +1178,44 @@ function pintarFijosCard(f){
 }
 $('fijos-card').onclick = () => mostrar('fijos', 'registrar');
 let FIJOS = null;
+const SELFX = new Set();
 function pintarFijos(f){
   FIJOS = f; pintarFijosCard(f); guardarCache('fijos', f);
   $('titulo').lastChild.textContent = 'Fijos de ' + MESL[Number(f.mes.slice(5)) - 1];
   $('fx-b').style.width = (f.total ? f.pagados / f.total * 100 : 0) + '%';
-  $('fx-lista').innerHTML = f.lista.length ? f.lista.map(x => `<div class="it2${x.pagado ? ' ok' : ''}" data-id="${esc(x.id)}">
-    <span class="cb">${x.pagado ? icon('check') : ''}</span><span class="nm">${esc(x.nombre)}</span>
+  f.lista.forEach(x => { if (x.pagado) SELFX.delete(x.id); });
+  $('fx-lista').innerHTML = f.lista.length ? f.lista.map(x => `<div class="it2${x.pagado ? ' ok' : SELFX.has(x.id) ? ' sel' : ''}" data-id="${esc(x.id)}">
+    <span class="cb">${x.pagado || SELFX.has(x.id) ? icon('check') : ''}</span><span class="nm">${esc(x.nombre)}</span>
     <span class="muted">${x.pagado ? fmtD(x.fechaPago) + ' · ' + pesos(x.valorPago) : pesos(x.valor)}</span>
-    <span class="mi" style="${x.medio === 'Tarjeta de crédito' ? 'color:' + colorTarj(x.tarjeta) : ''}">${icon(x.medio === 'Tarjeta de crédito' ? 'card' : 'cash')}</span></div>`).join('') : '<p class="muted">Aún no tienes gastos fijos.</p>';
+    <span class="mi" style="color:${x.medio === 'Tarjeta de crédito' ? colorTarj(x.tarjeta) : 'var(--cash)'}">${icon(x.medio === 'Tarjeta de crédito' ? 'card' : 'cash')}</span></div>`).join('') : '<p class="muted">Aún no tienes gastos fijos.</p>';
   document.querySelectorAll('#fx-lista .it2').forEach(el => {
     const x = f.lista.find(i => i.id === el.dataset.id);
-    el.querySelector('.cb').onclick = async () => {
-      el.classList.toggle('ok'); el.querySelector('.cb').innerHTML = el.classList.contains('ok') ? icon('check') : '';
-      try { const d = await api(x.pagado ? 'desmarcarFijo' : 'marcarFijo', x.id, f.mes); pintarFijos(d.fijos); pintarRecientes(d.recientes); } catch (e) { pintarFijos(f); }
+    el.querySelector('.cb').onclick = () => {
+      if (x.pagado) return hojaQuitarFijo(x, f.mes);
+      if (SELFX.has(x.id)) SELFX.delete(x.id); else SELFX.add(x.id);
+      el.classList.toggle('sel', SELFX.has(x.id)); el.querySelector('.cb').innerHTML = SELFX.has(x.id) ? icon('check') : '';
+      botonFijos();
     };
     el.querySelector('.nm').onclick = () => hojaFijo(x);
   });
+  botonFijos();
+}
+function botonFijos(){
+  const sel = FIJOS ? FIJOS.lista.filter(x => SELFX.has(x.id) && !x.pagado) : [];
+  $('fx-ok').classList.toggle('hide', !sel.length);
+  $('fx-ok').textContent = `Registrar ${sel.length} ${sel.length === 1 ? 'fijo' : 'fijos'} · ${pesos(sel.reduce((a, x) => a + x.valor, 0))}`;
+}
+$('fx-ok').onclick = async () => {
+  const ids = [...SELFX]; if (!ids.length) return;
+  $('fx-ok').disabled = true;
+  try { const d = await api('marcarFijos', ids, FIJOS.mes); SELFX.clear(); pintarFijos(d.fijos); pintarRecientes(d.recientes); toast(ids.length === 1 ? 'Fijo registrado' : ids.length + ' fijos registrados'); }
+  catch (e) {} finally { $('fx-ok').disabled = false; }
+};
+function hojaQuitarFijo(x, mes){
+  abrirHoja(`<b>${esc(x.nombre)}</b><div class="muted" style="margin:6px 0 4px">Registrado el ${fmtD(x.fechaPago)} por ${pesos(x.valorPago)}.</div>
+    <p class="muted">Si lo quitas, se borra ese gasto del mes y vuelve a quedar pendiente.</p>
+    <div class="acts"><button class="btn sec" data-cerrar>Cancelar</button><button class="btn" id="ok" style="background:var(--bad)">Quitar registro</button></div>`);
+  $('ok').onclick = async () => { $('ok').disabled = true; try { const d = await api('desmarcarFijo', x.id, mes); cerrarHoja(); pintarFijos(d.fijos); pintarRecientes(d.recientes); toast('Registro quitado'); } catch (e) { $('ok').disabled = false; } };
 }
 $('fx-add').onclick = () => hojaFijo(null);
 function hojaFijo(x){
